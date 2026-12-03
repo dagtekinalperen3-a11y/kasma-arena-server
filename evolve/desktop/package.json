@@ -1,0 +1,24 @@
+{
+  "name": "evolve-arena-desktop",
+  "productName": "EvolveArena",
+  "version": "0.1.0",
+  "description": "EvolveArena - kırık arenada her savaşta değişen küçük bir yaratık",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "exe": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.evolvearena.game",
+    "productName": "EvolveArena",
+    "files": ["main.js", "icon.png", "app/**"],
+    "directories": { "output": "exe" },
+    "win": { "target": "portable", "icon": "icon.png", "signAndEditExecutable": false },
+    "portable": { "artifactName": "EvolveArena.exe" }
+  }
+}

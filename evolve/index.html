@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2b2235" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="EvolveArena" />
+  <meta property="og:description" content="Kırık bir arenada her savaşta değişen küçük bir yaratık. Tarayıcıda ücretsiz oyna." />
+  <title>EvolveArena</title>
+  <meta name="description" content="Kırık bir arenada her savaşta değişen küçük bir yaratık. Tarayıcıda oyna." />
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="dmg-layer"></div>
+  <div id="hud" class="hidden"></div>
+  <div id="boss-bar" class="hidden"><div class="name"></div><div class="bar"><i></i></div></div>
+  <div id="prompt" class="hidden"></div>
+  <div id="toast"></div>
+  <div id="overlay" class="hidden"></div>
+  <div id="fade"></div>
+  <div id="touch-stick"></div>
+  <div id="touch-knob"></div>
+  <button id="touch-dash" class="touch-btn" aria-label="Atıl">ATIL</button>
+  <button id="touch-use" class="touch-btn" aria-label="Etkileş">E</button>
+  <button id="touch-pause" class="touch-btn" aria-label="Duraklat">II</button>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

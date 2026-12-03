@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#2b2235"/>
+  <circle cx="256" cy="268" r="200" fill="#d9a441" stroke="#efe4cc" stroke-width="14"/>
+  <path d="M256 128 C252 104 250 92 256 70" stroke="#2b2235" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M256 96 C300 52 360 60 372 84 C330 112 290 116 256 96Z" fill="#7d9a5a" stroke="#2b2235" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M254 104 C214 66 166 76 156 98 C192 124 230 124 254 104Z" fill="#9bc25b" stroke="#2b2235" stroke-width="12" stroke-linejoin="round"/>
+  <ellipse cx="256" cy="290" rx="150" ry="146" fill="#9bc25b" stroke="#2b2235" stroke-width="14"/>
+  <ellipse cx="256" cy="340" rx="92" ry="72" fill="#f2e3c6"/>
+  <ellipse cx="204" cy="262" rx="26" ry="32" fill="#2b2235"/>
+  <ellipse cx="308" cy="262" rx="26" ry="32" fill="#2b2235"/>
+  <circle cx="213" cy="250" r="9" fill="#faf6ec"/>
+  <circle cx="317" cy="250" r="9" fill="#faf6ec"/>
+  <path d="M232 318 Q256 334 280 318" stroke="#2b2235" stroke-width="10" fill="none" stroke-linecap="round"/>
+</svg>

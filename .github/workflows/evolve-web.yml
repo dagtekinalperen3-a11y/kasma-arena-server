@@ -1,0 +1,88 @@
+name: EvolveArena (web + Windows)
+
+# evolve/ her değiştiğinde:
+#  1) web sürümünü derler ve GitHub Pages'e koyar (tarayıcıda oyna linki)
+#  2) itch.io için zip hazırlar
+#  3) Windows için tek dosya EXE derler
+# Hepsi "evolve-son" adlı Release'e eklenir (herkese açık indirme linki).
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'evolve/**'
+      - '.github/workflows/evolve-web.yml'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: evolve
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: npm ci (tekrar denemeli)
+        run: for i in 1 2 3 4; do npm ci && exit 0; sleep $((i * 20)); done; exit 1
+      - run: npm run build
+      - name: itch.io zip
+        run: cd dist && zip -r ../EvolveArena-web.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evolve-dist
+          path: evolve/dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: evolve/dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: evolve-son
+          name: EvolveArena (en son sürüm)
+          target_commitish: ${{ github.sha }}
+          body: |
+            **Tarayıcıda oyna:** bu reponun GitHub Pages adresi (Settings → Pages).
+            **Windows:** EvolveArena.exe dosyasını indir, çift tıkla. Kurulum yok.
+            Windows "bilgisayarınızı korudu" derse: Ek bilgi → Yine de çalıştır.
+            **itch.io:** EvolveArena-web.zip dosyasını "HTML" oyun olarak yükle.
+          files: evolve/EvolveArena-web.zip
+
+  pages:
+    needs: web
+    runs-on: ubuntu-latest
+    # Pages kapalıysa bu adım hata verir ama EXE ve zip yine çıkar.
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  exe:
+    needs: web
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/download-artifact@v4
+        with:
+          name: evolve-dist
+          path: evolve/desktop/app
+      - name: EXE derle (tekrar denemeli)
+        shell: bash
+        working-directory: evolve/desktop
+        run: |
+          for i in 1 2 3 4; do npm install && npm run exe && exit 0; echo "deneme $i olmadi"; sleep $((i * 30)); done; exit 1
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: evolve-son
+          files: evolve/desktop/exe/EvolveArena.exe

@@ -1,0 +1,21 @@
+{
+  "name": "evolve-arena",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "@fontsource/alegreya-sans": "5.2.6",
+    "@fontsource/alegreya-sans-sc": "5.2.6"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "typescript": "5.8.3",
+    "vite": "6.3.5"
+  }
+}
