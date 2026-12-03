@@ -210,7 +210,8 @@ body.touch .camp-help { display: none; }
   .map-card { top: auto; bottom: 86px; transform: none; right: 16px; left: 16px; width: auto; padding: 12px 14px; }
   .map-card .desc { display: none; }
   .story p { font-size: 18px; }
-  #boss-bar { top: 64px; }
+  #boss-bar { top: 96px; }
+  #boss-bar .name { font-size: 15px; letter-spacing: .06em; }
 }
 
 /* tanıtım videosu başlığı */
