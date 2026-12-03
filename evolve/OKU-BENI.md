@@ -59,7 +59,8 @@ node tools/record-clip.mjs --region 2 --char kor --seconds 20 --skip 100 --capti
 
 Ayarlar: `--region 0-4` · `--char filiz|tosun|kor|sis|saka` · `--skip` (kayıttan önce kaç saniye
 oynansın) · `--boss true` (patron savaşı) · `--muts diken,kanat` (başlangıç mutasyonları) ·
-`--gpu true` (ekran kartlı bilgisayarda çok daha hızlı).
+`--zoom 0.78` (küçük sayı = daha yakın kamera) · `--gpu true` (ekran kartlı bilgisayarda çok daha hızlı) ·
+`--url http://localhost:4173/` (`npm run preview` ile; kayıt sırasında kodu değiştirsen de bozulmaz).
 
 ## Dosyalar
 

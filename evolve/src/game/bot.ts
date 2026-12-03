@@ -15,7 +15,8 @@ export function botThink(run: RunScene, dt: number) {
     if (!e.alive) continue;
     const dx = pl.x - e.x, dz = pl.z - e.z, d = Math.hypot(dx, dz) || 0.01;
     if (d < nearest) nearest = d;
-    if (d > 8) continue;
+    const reach = (window as any).__botBrave ? 4.5 : 8;
+    if (d > reach) continue;
     const w = (e.boss ? (pl.def.id === 'tosun' || pl.def.id === 'sis' ? 0.6 : 3.5) : 1) * (e.kind === 'patlayan' && e.state === 1 ? 4 : 1) / (d * d);
     fx += dx / d * w; fz += dz / d * w;
   }

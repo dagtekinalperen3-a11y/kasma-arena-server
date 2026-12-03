@@ -195,7 +195,7 @@ export class RunScene implements GameScene, RunCtx {
 
     if (this.ending) {
       this.ending -= rawDt;
-      if (this.ending <= 0) this.finish();
+      if (this.ending <= 0) { this.finish(); return; }
     }
     if (!this.ending && this.pendingChests > 0) { this.pendingChests--; this.openCards(true); }
     else if (!this.ending && this.pendingLevels > 0) { this.pendingLevels--; this.openCards(false); }
@@ -210,7 +210,7 @@ export class RunScene implements GameScene, RunCtx {
     this.fx.update(dt, core.width, core.height);
     // kamera
     const aspect = core.width / core.height;
-    this.dist = aspect < 0.8 ? 1.55 : aspect < 1.2 ? 1.25 : 1;
+    this.dist = (aspect < 0.8 ? 1.3 : aspect < 1.2 ? 1.15 : 1) * ((window as any).__camZoom ?? 1);
     const target = new THREE.Vector3(pl.x, 0, pl.z);
     const want = new THREE.Vector3(pl.x, 23 * this.dist, pl.z + 15.5 * this.dist);
     this.camPos.lerp(want, 1 - Math.exp(-6 * Math.max(dt, 0.001)));

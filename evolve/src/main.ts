@@ -59,7 +59,7 @@ function onRunEnd(r: RunResult) {
   persist();
   const R = REGIONS[r.region];
   const dmg = Object.entries(r.dmgBy).reduce<Record<string, number>>((acc, [k, v]) => { const n = SRC_LABEL[k] ?? k; acc[n] = (acc[n] ?? 0) + v; return acc; }, {});
-  const rows = Object.entries(dmg).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const rows = Object.entries(dmg).sort((a, b) => b[1] - a[1]).slice(0, 4);
   const total = rows.reduce((a, b) => a + b[1], 0) || 1;
   const nextChar = CHARACTERS.find((c) => c.unlockRegion === r.region);
   const o = showOverlay(`

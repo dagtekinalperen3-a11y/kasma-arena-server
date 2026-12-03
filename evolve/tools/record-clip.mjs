@@ -33,6 +33,7 @@ const captionSec = +(args.captionSec ?? 3);
 const muts = (args.muts ?? '').split(',').filter(Boolean);
 const track = args.track ?? (region === 4 ? 'heart' : region >= 2 ? 'battleB' : 'battleA');
 const boss = args.boss === 'true';
+const zoom = +(args.zoom ?? 0.78);
 const gl = args.gpu === 'true' ? [] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 
 const tmp = join(dirname(out), '.frames-' + Date.now());
@@ -50,16 +51,18 @@ await page.evaluate(() => localStorage.setItem('evolvearena_v1', JSON.stringify(
 const q = new URLSearchParams({ demo: String(region), char, ...(caption ? { caption } : {}) });
 await page.goto(url + '?' + q.toString());
 await page.waitForTimeout(1500);
-await page.evaluate(({ muts }) => {
+await page.evaluate(({ muts, zoom }) => {
   const w = window;
   w.__bot = true;
   w.__god = true;
+  w.__botBrave = true;
+  w.__camZoom = zoom;
   w.__evolve.core.manual = true;
   const run = w.__evolve.core.current;
   for (const m of muts) run.player.setMutation(m);
   run.buildHud();
   if (w.__setCaption) w.__setCaption('');
-}, { muts });
+}, { muts, zoom });
 
 // ısınma: ekran dolsun (kayıt yok, hızlı)
 console.log(`ısınma ${skip} sn...`);
